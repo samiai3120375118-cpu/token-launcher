@@ -29,7 +29,6 @@ export async function createToken(connection: Connection, wallet: WalletContextS
     METADATA_PROGRAM_ID,
   );
 
-  // No platform fee instruction here. The user only pays network fees and rent.
   const tx = new Transaction().add(
     SystemProgram.createAccount({
       fromPubkey: payer, newAccountPubkey: mint.publicKey,
