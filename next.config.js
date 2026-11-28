@@ -1,7 +1,12 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
-  webpack: (config) => {
-    config.resolve.fallback = { ...config.resolve.fallback, fs: false, net: false, tls: false };
-    return config;
+{
+  "compilerOptions": {
+    "target": "ES2020", "lib": ["dom", "dom.iterable", "esnext"], "allowJs": true,
+    "skipLibCheck": true, "strict": true, "noEmit": true, "esModuleInterop": true,
+    "module": "esnext", "moduleResolution": "bundler", "resolveJsonModule": true,
+    "isolatedModules": true, "jsx": "preserve", "incremental": true,
+    "plugins": [{ "name": "next" }], "paths": { "@/*": ["./*"] }
   },
-};
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
