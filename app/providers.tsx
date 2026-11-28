@@ -6,7 +6,6 @@ import '@solana/wallet-adapter-react-ui/styles.css';
 import { RPC } from '@/lib/config';
 
 export default function Providers({ children }: { children: ReactNode }) {
-  // Phantom, Solflare and others are detected automatically (Wallet Standard).
   return (
     <ConnectionProvider endpoint={RPC}>
       <WalletProvider wallets={[]} autoConnect>
